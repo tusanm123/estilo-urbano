@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estilo Urbano - Tienda Tecnológica</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; font-family: 'Orbitron', sans-serif; background: #0a0a0a; color: #e0e0e0; overflow-x: hidden; }
+header { background: rgba(0,0,0,0.9); color: #0ff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+header h1 { margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; color: #00e5ff; text-shadow: 0 0 10px #00e5ff; }
+nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; transition: color 0.3s; }
+nav a:hover { color: #00e5ff; text-shadow: 0 0 8px #00e5ff; }
+section { padding: 60px 20px; text-align: center; position: relative; z-index: 1; }
+.productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+.producto { background: rgba(20,20,20,0.9); padding: 15px; border-radius: 12px; box-shadow: 0 0 15px rgba(0,229,255,0.3); transition: transform 0.4s, box-shadow 0.4s; display: flex; flex-direction: column; align-items: center; }
+.producto:hover { transform: scale(1.07); box-shadow: 0 0 20px rgba(0,229,255,0.8); }
+.producto img { width: 100%; border-radius: 8px; }
+.producto h3 { margin: 10px 0 5px; font-size: 1.2rem; color: #00e5ff; text-shadow: 0 0 5px #00e5ff; }
+.producto p { font-size: 0.9rem; color: #ccc; }
+.producto button { margin-top: 10px; padding: 8px 15px; border: none; border-radius: 5px; background-color: #00e5ff; color: #000; cursor: pointer; font-weight: bold; transition: background 0.3s, transform 0.2s; }
+.producto button:hover { background-color: #0ff; transform: scale(1.05); }
+form { max-width: 400px; margin: auto; display: flex; flex-direction: column; }
+form input, form textarea, form button { margin: 10px 0; padding: 12px; border-radius: 6px; border: none; font-size: 1rem; }
+form button { background: #00e5ff; color: #000; cursor: pointer; }
+.whatsapp { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+.whatsapp img { width: 65px; height: 65px; filter: drop-shadow(0 0 10px #25d366); }
+#bgCanvas { position: fixed; top:0; left:0; width:100%; height:100%; z-index:0; }
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<header>
+<h1>Estilo Urbano</h1>
+<nav><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#contacto">Contacto</a></nav>
+</header>
+<section id="inicio">
+<h2>Bienvenido a Estilo Urbano</h2>
+<p>Los mejores artículos tecnológicos para tu celular.</p>
+</section>
+<section id="productos">
+<h2>Nuestros Productos</h2>
+<div class="productos" id="listaProductos"></div>
+</section>
+<section id="contacto">
+<h2>Contacto</h2>
+<form action="mailto:tuemail@ejemplo.com" method="post" enctype="text/plain">
+<input type="text" name="nombre" placeholder="Tu nombre" required>
+<input type="email" name="correo" placeholder="Tu correo" required>
+<textarea name="mensaje" placeholder="Escribe tu mensaje" rows="5" required></textarea>
+<button type="submit">Enviar</button>
+</form>
+</section>
+<div class="whatsapp"><a href="https://wa.me/5215615864343" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a></div>
+<script>
+const canvas=document.getElementById('bgCanvas');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+const particles=[];
+for(let i=0;i<80;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*1,vy:(Math.random()-0.5)*1,radius:2});}
+function drawParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#00e5ff';ctx.strokeStyle='#00e5ff';particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();});for(let i=0;i<80;i++){for(let j=i+1;j<80;j++){let dx=particles[i].x-particles[j].x;let dy=particles[i].y-particles[j].y;let dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();}}}particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>canvas.width)p.vx*=-1;if(p.y<0||p.y>canvas.height)p.vy*=-1;});requestAnimationFrame(drawParticles);}
+drawParticles();
+const productos=[
+{img:'https://i.postimg.cc/NLnpYzvv/8435585711867-1.jpg',nombre:'Funda Protectora',desc:'Funda resistente para smartphone, diseño moderno.'},
+{img:'https://i.postimg.cc/vDZNGn1f/descarga-2.jpg',nombre:'Cargador Rápido',desc:'Cargador USB tipo C de carga rápida.'},
+{img:'https://i.postimg.cc/w7sFBQ9y/IMG-20250521-161538.jpg',nombre:'Audífonos Bluetooth',desc:'Sonido envolvente y conexión estable.'},
+{img:'https://i.postimg.cc/Pp3KC6LZ/IMG-20250521-161542.jpg',nombre:'Soporte Magnético',desc:'Soporte de auto magnético universal.'},
+{img:'https://i.postimg.cc/bSZgkQb5/IMG-20250521-161604.jpg',nombre:'Batería Portátil',desc:'Power bank de gran capacidad.'},
+{img:'https://i.postimg.cc/3kvqPHkq/IMG-20250719-172602.jpg',nombre:'Cable Tipo-C',desc:'Cable reforzado de 1m, carga rápida.'},
+{img:'https://i.postimg.cc/xkG41yyy/SAVE-20250718-102913.jpg',nombre:'Soporte Multiángulo',desc:'Soporte ajustable para cualquier ángulo.'},
+{img:'https://i.postimg.cc/7JJ1fqr8/41-Um-WQaid-GL-1.jpg',nombre:'Mica Protectora',desc:'Cristal templado resistente a rayones.'},
+{img:'https://i.postimg.cc/YjvzXzGn/D-NQ-967532-MLA80719296689-112024-V.webp',nombre:'Cargador Inalámbrico',desc:'Carga rápida por inducción.'},
+{img:'https://i.postimg.cc/hfxbn40V/GAR094-RD-2.jpg',nombre:'Funda de Silicón',desc:'Suave, flexible y anti-golpes.'},
+{img:'https://i.postimg.cc/NLZ7Z2Rg/GAR117-3.jpg',nombre:'Auriculares Gamer',desc:'Sonido potente y micrófono integrado.'},
+{img:'https://i.postimg.cc/CzYdZFgG/1-1.jpg',nombre:'Anillo Soporte',desc:'Anillo metálico para sujetar el celular.'},
+{img:'https://i.postimg.cc/CZdRFmV9/31-bh-QHr-Aa-L.jpg',nombre:'Cargador Carro',desc:'Carga rápida mientras conduces.'},
+{img:'https://i.postimg.cc/8jVfhRhr/31-CQao-Kyp-L.jpg',nombre:'Cable Lightning',desc:'Cable certificado Apple, duradero.'},
+{img:'https://i.postimg.cc/Mf0TsLyf/61-IJMmn-EZv-L-SL1500.jpg',nombre:'Auricular In-ear',desc:'Sonido claro y cómodo.'},
+{img:'https://i.postimg.cc/QF8BzjY8/61kxi-BSxr-EL.jpg',nombre:'Cargador USB',desc:'Rápido y compacto.'},
+{img:'https://i.postimg.cc/ykXgnDPp/61u3-RJUDhu-L.jpg',nombre:'Soporte Ventosa',desc:'Se adhiere a cualquier superficie.'},
+{img:'https://i.postimg.cc/WFktZzzn/71-HEt-Gc-N04-L-AC-SL1500.jpg',nombre:'Audífonos Over-ear',desc:'Confortables y con sonido envolvente.'},
+{img:'https://i.postimg.cc/V5tbrGb8/7503028221400-2.jpg',nombre:'Cargador de Pared',desc:'Carga rápida con 2 puertos USB.'},
+{img:'https://i.postimg.cc/WqczwVJP/D-NQ-NP-845273-MLM79563949627-092024-O-lote-10pz-cable-usb-a-tipo-c-30a-marca-nebro-1m-longitud.webp',nombre:'Pack de Cables',desc:'10 cables USB tipo C de 1m.'},
+{img:'https://i.postimg.cc/gw5nr8zj/D-NQ-NP-867912-MLM86071513160-062025-O-carga-rapida-nebro-20wcable-tipo-c-1m-tecnologia-qc30-y-pd.webp',nombre:'Cable Carga Rápida',desc:'Compatible con carga QC3.0 y PD.'},
+{img:'https://i.postimg.cc/pms9b33D/EP-T6530-NBEGCA-1.jpg',nombre:'Auriculares Samsung',desc:'Sonido equilibrado, diseño moderno.'},
+{img:'https://i.postimg.cc/xNLkw8SC/GAR089.jpg',nombre:'Funda TPU',desc:'Flexible y resistente a impactos.'},
+{img:'https://i.postimg.cc/N939CTSS/GAR089-4.jpg',nombre:'Funda Antigolpes',desc:'Protección extra para tu celular.'},
+{img:'https://i.postimg.cc/4npmNYr4/wd-115f.jpg',nombre:'Adaptador OTG',desc:'Conecta USB a tu celular.'}
+];
+const contenedor=document.getElementById('listaProductos');
+productos.forEach(p=>{const div=document.createElement('div');div.className='producto';div.innerHTML=`<img src='${p.img}' alt='${p.nombre}'><h3>${p.nombre}</h3><p>${p.desc}</p><button onclick="window.open('https://wa.me/5215615864343?text=Hola%20quiero%20comprar%20el%20producto%20${encodeURIComponent(p.nombre)}','_blank')">Comprar por WhatsApp</button>`;contenedor.appendChild(div);});
+</script>
+</body>
+</html>
